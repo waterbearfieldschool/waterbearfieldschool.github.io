@@ -577,7 +577,7 @@
     <div class="wsec">
       <p>Help plant greens in the hoop house at Hannan Healthy Foods, and build cold frames to protect them from recycled pallets (tools, eye protection and kid-sized carpentry help provided). Come back in the following weeks to check on what you planted!</p>
     </div>
-    <div class="tix" id="tix" data-date="2026-12-04" data-time="10 AM to 12 PM" data-ahead="24" data-key="2026-12-04-winterfarm" data-title="Winter Farm Days: Planting &amp; Nature Walk" data-label="Fri · Dec 4 — Winter Farm Days: Planting &amp; Nature Walk">
+    <div class="tix" id="tix" data-date="2026-12-04" data-time="10 AM to 12 PM" data-ahead="72" data-key="2026-12-04-winterfarm" data-title="Winter Farm Days: Planting &amp; Nature Walk" data-label="Fri · Dec 4 — Winter Farm Days: Planting &amp; Nature Walk">
       <div class="tix-head">
         <h2>1. How would you like to register?</h2>
         <p class="tixnote">One registration per group. Pick one.</p>
@@ -2022,6 +2022,8 @@
      start in data-time, visitor's clock). register() only refuses past dates,
      so this is the page's job. */
   var ahead=+panel.dataset.ahead||0;
+  // "3 days" reads better than "72 hours"
+  var aheadTxt = ahead%24===0 ? (ahead/24)+(ahead===24?' day':' days') : ahead+' hours';
   if(ahead){
     var p=DATE.split('-'), m=/^(\d{1,2})(?::(\d\d))?\s*(AM|PM)/i.exec(panel.dataset.time||'');
     var start=new Date(+p[0], +p[1]-1, +p[2], m ? (+m[1]%12)+(/pm/i.test(m[3])?12:0) : 0, m && m[2] ? +m[2] : 0);
@@ -2030,11 +2032,11 @@
       panel.querySelectorAll('.qbtn').forEach(function(b){ b.disabled=true; });
       picks.forEach(function(r){ r.removeAttribute('tabindex'); });
       panel.style.pointerEvents='none';
-      if(capEl){ capEl.textContent='Registration closed: we need '+ahead+' hours’ notice.'; capEl.className='tixcap full'; }
+      if(capEl){ capEl.textContent='Registration closed: we need '+aheadTxt+'’ notice.'; capEl.className='tixcap full'; }
       goBtn.disabled=true;
-      sumEl.innerHTML='<b>Registration closed</b><small>Booking closes '+ahead+' hours before the start</small>';
+      sumEl.innerHTML='<b>Registration closed</b><small>Booking closes '+aheadTxt+' before the start</small>';
       document.addEventListener('wfs.counts', function(){
-        if(capEl){ capEl.textContent='Registration closed: we need '+ahead+' hours’ notice.'; capEl.className='tixcap full'; }
+        if(capEl){ capEl.textContent='Registration closed: we need '+aheadTxt+'’ notice.'; capEl.className='tixcap full'; }
         goBtn.disabled=true;
       });
     }

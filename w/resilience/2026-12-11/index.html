@@ -577,7 +577,7 @@
     <div class="wsec">
       <p><b>Resilient Design:</b> How do we work on resilient technologies that allow us to work off grid in a decentralized way, across food, water, energy, communications, heating and cooling? Every month, we learn to build and repair working, decentralized systems in each of these areas.</p><p>December's focus is on <a href="https://www.youtube.com/watch?v=AsKzbXKYMOk"><b>mesh radio</b></a>: small, inexpensive radio devices (around $30) that are able to send and relay messages <em>without</em> relying on cellular towers or the internet. These devices connect to your smartphone via Bluetooth, then use LoRa (Long Range) radio technology to communicate with other mesh nodes up to several miles away, even if the cellular network or power grid is down.</p><p>In our meetings, we'll be learning to use pre-built mesh radio devices, how to build our own, and how to deploy mesh radio repeaters to extend the network.</p>
     </div>
-    <div class="tix" id="tix" data-date="2026-12-11" data-time="3:30 PM to 6 PM" data-ahead="24" data-key="2026-12-11-resilience" data-title="Resilient Design: Mesh Radio" data-label="Fri · Dec 11 — Resilient Design: Mesh Radio">
+    <div class="tix" id="tix" data-date="2026-12-11" data-time="3:30 PM to 6 PM" data-ahead="72" data-key="2026-12-11-resilience" data-title="Resilient Design: Mesh Radio" data-label="Fri · Dec 11 — Resilient Design: Mesh Radio">
       <div class="tix-head">
         <h2>1. How would you like to register?</h2>
         <p class="tixnote">One registration per group. Pick one.</p>
@@ -2036,6 +2036,8 @@
      start in data-time, visitor's clock). register() only refuses past dates,
      so this is the page's job. */
   var ahead=+panel.dataset.ahead||0;
+  // "3 days" reads better than "72 hours"
+  var aheadTxt = ahead%24===0 ? (ahead/24)+(ahead===24?' day':' days') : ahead+' hours';
   if(ahead){
     var p=DATE.split('-'), m=/^(\d{1,2})(?::(\d\d))?\s*(AM|PM)/i.exec(panel.dataset.time||'');
     var start=new Date(+p[0], +p[1]-1, +p[2], m ? (+m[1]%12)+(/pm/i.test(m[3])?12:0) : 0, m && m[2] ? +m[2] : 0);
@@ -2044,11 +2046,11 @@
       panel.querySelectorAll('.qbtn').forEach(function(b){ b.disabled=true; });
       picks.forEach(function(r){ r.removeAttribute('tabindex'); });
       panel.style.pointerEvents='none';
-      if(capEl){ capEl.textContent='Registration closed: we need '+ahead+' hours’ notice.'; capEl.className='tixcap full'; }
+      if(capEl){ capEl.textContent='Registration closed: we need '+aheadTxt+'’ notice.'; capEl.className='tixcap full'; }
       goBtn.disabled=true;
-      sumEl.innerHTML='<b>Registration closed</b><small>Booking closes '+ahead+' hours before the start</small>';
+      sumEl.innerHTML='<b>Registration closed</b><small>Booking closes '+aheadTxt+' before the start</small>';
       document.addEventListener('wfs.counts', function(){
-        if(capEl){ capEl.textContent='Registration closed: we need '+ahead+' hours’ notice.'; capEl.className='tixcap full'; }
+        if(capEl){ capEl.textContent='Registration closed: we need '+aheadTxt+'’ notice.'; capEl.className='tixcap full'; }
         goBtn.disabled=true;
       });
     }
