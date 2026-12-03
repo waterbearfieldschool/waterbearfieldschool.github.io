@@ -577,12 +577,12 @@
     <p class="wblurb">Hannan Healthy Foods Farm, Lincoln, MA</p>
 
     <div class="wsec">
-      <p><b>Resilient Design:</b> How do we work on resilient technologies that allow us to work off grid in a decentralized way, across food, water, energy, communications, heating and cooling? Every month, we learn to build and repair working, decentralized systems in each of these areas.</p><p>November's focus is on <a href="https://www.youtube.com/watch?v=AsKzbXKYMOk"><b>mesh radio</b></a>: small, inexpensive radio devices (around $30) that are able to send and relay messages <em>without</em> relying on cellular towers or the internet. These devices connect to your smartphone via Bluetooth, then use LoRa (Long Range) radio technology to communicate with other mesh nodes up to several miles away, even if the cellular network or power grid is down.</p><p>In our meetings, we'll be learning to use pre-built mesh radio devices, how to build our own, and how to deploy mesh radio repeaters to extend the network.</p>
+      <p><b>Resilient Design:</b> How do we work on resilient technologies that allow us to work off grid in a decentralized way, across food, water, energy, communications, heating and cooling? Every month, we learn to build and repair working, decentralized systems in each of these areas.</p><p>December's focus is on <a href="https://www.youtube.com/watch?v=AsKzbXKYMOk"><b>mesh radio</b></a>: small, inexpensive radio devices (around $30) that are able to send and relay messages <em>without</em> relying on cellular towers or the internet. These devices connect to your smartphone via Bluetooth, then use LoRa (Long Range) radio technology to communicate with other mesh nodes up to several miles away, even if the cellular network or power grid is down.</p><p>In our meetings, we'll be learning to use pre-built mesh radio devices, how to build our own, and how to deploy mesh radio repeaters to extend the network.</p>
     </div>
     <div class="tix" id="seriesChoose">
       <div class="tix-head">
         <h2>1. How would you like to register?</h2>
-        <p class="tixnote">One registration per group, for every session you choose below. Pick one.</p>
+        <p class="tixnote">One registration per group, for the session you choose below. Pick one.</p>
       </div>
       <div role="radiogroup" aria-label="Registration type">
       <div class="trow tpick tfree"
@@ -620,8 +620,8 @@
         </span>
       </div>
 
-      <div class="tsub">3. Which sessions?</div>
-      <p class="tpplnote">As many as you like.</p><div class="tcal" id="tCal" hidden></div>
+      <div class="tsub">3. Which session?</div>
+      <p class="tpplnote">Pick one. To come to another, register for it separately.</p><div class="tcal" id="tCal" hidden></div>
       <div class="tdates" id="tDates">
       <label class="trow tdate" id="d-2026-11-09-resilience" data-date="2026-11-09" data-key="2026-11-09-resilience" data-title="Resilient Design: Mesh Radio" data-label="Mon · Nov 9 — Resilient Design: Mesh Radio" data-path="/w/resilience/2026-11-09/" data-focus="" data-time="6 PM to 8 PM">
         <input type="checkbox" class="tdcheck">
@@ -2147,7 +2147,7 @@
 })();
 </script>
   <script>window.WFS_SERIES_UNIT="session";
-  window.WFS_SERIES={slug:"resilience", title:"Resilient Design: Mesh Radio", cap:{}, capFor:{}, aheadHours:24, calendar:true};</script>
+  window.WFS_SERIES={slug:"resilience", title:"Resilient Design: Mesh Radio", cap:{}, capFor:{}, aheadHours:24, calendar:true, single:true};</script>
   <script>/* The series sign-up page: the same job as wfs-day-panel.js, but for several
    dates at once. Steps 1 (one registration type, a radio) and 2 (kids and
    adults coming along) are chosen once in #seriesChoose and apply to every
@@ -2159,6 +2159,8 @@
    - calendar: step 3 is drawn as month grids with shortcut buttons ("Every
      Mon", "All of November"). The .tdate rows stay the source of truth; the
      calendar only ticks and reads their checkboxes.
+   - single: one date per registration. Ticking a date unticks the others,
+     and the calendar has no shortcut buttons.
    - cap (monthCap): per type, the most a group pays for one calendar month.
      Once a month's days would cost at least that, those days go in the basket
      as $0 "-pass" lines and the money goes on one month line
@@ -2185,6 +2187,11 @@
   var count={kids:0, adults:0};        // step 2
   function party(){ return 1+count.kids+count.adults; }
   function checkOf(d){ return d.querySelector('.tdcheck'); }
+  // single mode: d is now the only ticked date
+  function only(d){
+    if(!CFG.single) return;
+    dates.forEach(function(x){ if(x!==d) checkOf(x).checked=false; });
+  }
   function ticked(){ return dates.filter(function(d){ return checkOf(d).checked; }); }
   function carrier(d, t){ return d.querySelector('.tcarrier[data-tier="'+t+'"]'); }
   function carriers(d){ return [].slice.call(d.querySelectorAll('.tcarrier')); }
@@ -2375,6 +2382,7 @@
     var cb=e.target.closest('.tdcheck'); if(!cb) return;
     var d=cb.closest('.tdate');
     if(cb.checked && !tickable(d)) cb.checked=false;
+    if(cb.checked) only(d);
     draw();
   });
 
@@ -2385,6 +2393,7 @@
     var cb=checkOf(d);
     if(!cb.checked && !tickable(d)) return;
     cb.checked=!cb.checked;
+    if(cb.checked) only(d);
     draw();
   }
   // a shortcut ticks every open date it covers; pressed again, it unticks them
@@ -2424,7 +2433,7 @@
       if(o && o.capped) html+='<span class="tccap on">Month price ✓</span>';
       else if(capOf(m, tier)) html+='<span class="tccap">Month price $'+capOf(m, tier)+'</span>';
       html+='</div>';
-      if(open.length){
+      if(open.length && !CFG.single){
         // one shortcut per weekday this program meets, then the whole month
         var wds={}; open.forEach(function(d){ wds[dow(d)]=1; });
         html+='<div class="tcshorts">';
@@ -2565,7 +2574,7 @@
   var want=/^#d-(.+)$/.exec(location.hash||'');
   if(want){
     var d=byKey(want[1]);
-    if(d && !checkOf(d).checked && tickable(d, true)){ checkOf(d).checked=true; draw(); }
+    if(d && !checkOf(d).checked && tickable(d, true)){ checkOf(d).checked=true; only(d); draw(); }
     box.scrollIntoView({block:'start'});
   }
 })();
